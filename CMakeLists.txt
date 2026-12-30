@@ -3,6 +3,8 @@ cmake_minimum_required(VERSION 3.16)
 set(CMAKE_OSX_ARCHITECTURES "x86_64;arm64" CACHE STRING "Build architectures for macOS" FORCE)
 set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS deployment version")
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 project(Shattered4D
     VERSION 1.0.0
     DESCRIPTION "4D simulations"
