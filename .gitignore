@@ -1,0 +1,21 @@
+# MacOS junk
+
+.DS_Store
+
+# Other junk
+
+Thumbs.db
+
+Ethumbs.db
+
+# Personal preferences
+
+.vscode/
+
+.clangd
+
+# Important Files
+
+*.env
+
+*.env.local
