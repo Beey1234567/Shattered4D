@@ -1,0 +1,30 @@
+name: Feature Request
+description: Suggest a new 4D polytope, rotation control, or Metal shader enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea for **Shattered4D**? (Note: 5D support is planned as a separate follow-up project once 4D is complete!)
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - New 4D Polytope / Geometry (e.g., 5-cell, 16-cell, 24-cell, Clifford Torus)
+        - 4D Rotation / Camera Controls
+        - Metal Shader / Visual Effect
+        - Build / CMake Improvement
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Describe the Feature
+      description: Explain how it should work and any relevant 4D math or shader details.
+      placeholder: e.g., Add the regular 24-cell (icositetrachoron) with 24 vertices and 96 edges...
+    validations:
+      required: true

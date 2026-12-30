@@ -1,0 +1,57 @@
+name: Bug Report
+description: Report a crash, rendering artifact, or 4D projection issue in Shattered4D
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue with **Shattered4D**! Please include your Mac specs so we can reproduce it.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug or visual/math glitch clearly.
+      placeholder: e.g., Metal shader fails to compile when switching to the Hypersphere...
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: How can we trigger the issue?
+      placeholder: |
+        1. Launch Shattered4D.app
+        2. Rotate along the XW plane
+        3. App crashes / lines disappear
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: Mac Architecture
+      options:
+        - Intel (x86_64)
+        - Apple Silicon (arm64)
+        - Built from source (Universal)
+    validations:
+      required: true
+
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS Version & GPU
+      description: You can find this in Apple Menu -> About This Mac (minimum supported is macOS 12.0).
+      placeholder: e.g., macOS 12.7.6, Intel Iris Plus Graphics 640
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console / Shader Logs (Optional)
+      description: Paste any terminal output, Metal shader compilation errors, or crash logs.
+      render: shell
