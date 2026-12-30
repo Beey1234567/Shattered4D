@@ -19,3 +19,7 @@ Ethumbs.db
 *.env
 
 *.env.local
+
+# Builded files
+
+build/
