@@ -1,0 +1,71 @@
+cmake_minimum_required(VERSION 3.16)
+
+set(CMAKE_OSX_ARCHITECTURES "x86_64;arm64" CACHE STRING "Build architectures for macOS" FORCE)
+set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS deployment version")
+
+project(Shattered4D
+    VERSION 1.0.0
+    DESCRIPTION "4D simulations"
+    LANGUAGES CXX OBJCXX
+)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+set(CMAKE_OBJCXX_STANDARD 17)
+set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
+set(CMAKE_OBJCXX_EXTENSIONS OFF)
+set(CMAKE_OBJCXX_FLAGS "${CMAKE_OBJCXX_FLAGS} -fobjc-arc -Wall -Wextra")
+
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.mm"
+)
+
+file(GLOB_RECURSE HEADERS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hh"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp"
+)
+
+file(GLOB METAL_SHADERS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/shaders/*.metal"
+)
+
+add_executable(${PROJECT_NAME} MACOSX_BUNDLE
+    ${SOURCES}
+    ${HEADERS}
+    ${METAL_SHADERS}
+)
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src"
+)
+
+target_compile_definitions(${PROJECT_NAME} PRIVATE
+    APP_VERSION="${PROJECT_VERSION}"
+)
+
+set_source_files_properties(${METAL_SHADERS} PROPERTIES
+    MACOSX_PACKAGE_LOCATION "Resources/shaders"
+)
+
+set_target_Properties(${PROJECT_NAME} PROPERTIES
+    MACOSX_BUNDLE TRUE
+    MACOSX_BUNDLE_BUNDLE_NAME "${PROJECT_NAME}"
+    MACOSX_BUNDLE_GUI_IDENTIFIER "com.beey.shattered4d"
+    MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+    MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+    MACOSX_BUNDLE_INFO_STRING "${PROJECT_DESCRIPTION}"
+    MACOSX_BUNDLE_COPYRIGHT "Apache 2.0"
+    XCODE_ATTRIBUTE_COMBINE_HIDPI_IMAGES "YES"
+)
+
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    "-framework Cocoa"
+    "-framework Foundation"
+    "-framework Metal"
+    "-framework MetalKit"
+    "-framework AppKit"
+    "-framework QuartzCore"
+)
