@@ -8,13 +8,13 @@
 namespace Shattered4D {
 
     struct SimulationStats {
-        double fps              = 0.0;        // Render frames per second
-        double tps              = 0.0;        // 4D rotation/physics ticks per second
-        simd_float4 position4D  = {0,0,0,0};  // Live 4D coordinates (X, Y, Z, W)
-        double shapeAccuracyPct = 100.0;      // Mathematical 4D isometry accuracy (%)
+        double fps              = 0.0;        // Render FPS
+        double tps              = 0.0;        // Physics ticks 
+        simd_float4 position4D  = {0,0,0,0};  // 4D coordinates (X, Y, Z, W)
+        double shapeAccuracyPct = 100.0;      // isometry accuracy
         size_t vertexCount      = 0;
         size_t edgeCount        = 0;
-        size_t polygonCount     = 0;          // 2D faces (e.g., 24 squares on a tesseract)
+        size_t polygonCount     = 0;          // 2-dimensional faces
     };
 
     class StatsTracker4D {
