@@ -1,4 +1,5 @@
 #import "StatsHUD.hh"
+#import <Cocoa/Cocoa.h>
 
 @implementation StatsHUD {
     NSTextField *_label;
@@ -22,13 +23,13 @@
         _label.alignment = NSTextAlignmentLeft;
         _label.maximumNumberOfLines = 0;
 
-        // Ensure the HUD shrinks/grows to wrap the text list cleanly
+        // Ensure the HUD frame shrinks/grows tightly around the text list
         [_label setContentHuggingPriority:NSLayoutPriorityRequired forOrientation:NSLayoutConstraintOrientationHorizontal];
         [_label setContentHuggingPriority:NSLayoutPriorityRequired forOrientation:NSLayoutConstraintOrientationVertical];
 
         [self addSubview:_label];
 
-        // Exact 8px padding on all four sides so frame size == list size + 8px padding
+        // Exact 8px padding on all four sides
         [NSLayoutConstraint activateConstraints:@[
             [_label.topAnchor constraintEqualToAnchor:self.topAnchor constant:8.0],
             [_label.bottomAnchor constraintEqualToAnchor:self.bottomAnchor constant:-8.0],
@@ -39,7 +40,7 @@
     return self;
 }
 
-// Pass clicks straight through so the HUD never intercepts window/view input
+// Pass clicks straight through so the HUD never intercepts canvas events
 - (NSView *)hitTest:(NSPoint)point {
     return nil;
 }
@@ -48,6 +49,9 @@
     NSString *listText = [NSString stringWithFormat:
         @"TPS: %.1f\n"
          "FPS: %.1f\n"
+         "CPU: %.1f%%\n"
+         "GPU: %.1f%%\n"
+         "RAM: %.1f MB\n"
          "4D POS: (%.2f, %.2f, %.2f, %.2f)\n"
          "4D ACCURACY: %.4f%%\n"
          "VERTICES: %zu\n"
@@ -55,6 +59,9 @@
          "POLYGONS: %zu",
         s.tps,
         s.fps,
+        s.cpuUsagePct,
+        s.gpuUsagePct,
+        s.ramUsageMB,
         s.position4D.x, s.position4D.y, s.position4D.z, s.position4D.w,
         s.shapeAccuracyPct,
         s.vertexCount,

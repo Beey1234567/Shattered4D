@@ -1,6 +1,9 @@
 #include "4DStats.hh"
 #include <algorithm>
 #include <cmath>
+#include <mach/mach.h>
+#include <CoreFoundation/CoreFoundation.h>
+#include <IOKit/IOKitLib.h>
 
 namespace Shattered4D {
 
@@ -38,12 +41,18 @@ namespace Shattered4D {
         _lastTick = now;
         _hasLastTick = true;
 
+        // Sample CPU, GPU, and RAM ~4 times per second so telemetry adds zero overhead
+        if (!_hasLastSysSample || std::chrono::duration<double>(now - _lastSysSample).count() >= 0.25) {
+            sampleSystemMetrics();
+            _lastSysSample = now;
+            _hasLastSysSample = true;
+        }
+
         if (_baseVerts.empty()) return;
 
         std::vector<simd_float4> rotated(_baseVerts.size());
         double maxRelError = 0.0;
 
-        // Verify 4D radial norm preservation across all vertices
         for (size_t i = 0; i < _baseVerts.size(); ++i) {
             rotated[i] = Math4D::rotate(_baseVerts[i], rot);
             if (_baseRadius[i] > 1e-6f) {
@@ -53,7 +62,6 @@ namespace Shattered4D {
             }
         }
 
-        // Verify 4D edge-length preservation across all edges
         for (size_t i = 0; i < _edges.size(); ++i) {
             if (_baseEdgeLen[i] > 1e-6f) {
                 double len = simd_length(rotated[_edges[i].first] - rotated[_edges[i].second]);
@@ -80,8 +88,65 @@ namespace Shattered4D {
         _hasLastFrame = true;
     }
 
+    void StatsTracker4D::sampleSystemMetrics() {
+        // 1. Multi-Core CPU Usage (100% = 1 full core, 200% = 2 full cores)
+        thread_act_array_t threadList = nullptr;
+        mach_msg_type_number_t threadCount = 0;
+        if (task_threads(mach_task_self(), &threadList, &threadCount) == KERN_SUCCESS) {
+            double totalCpu = 0.0;
+            for (mach_msg_type_number_t i = 0; i < threadCount; ++i) {
+                thread_basic_info_data_t info;
+                mach_msg_type_number_t infoCount = THREAD_BASIC_INFO_COUNT;
+                if (thread_info(threadList[i], THREAD_BASIC_INFO, reinterpret_cast<thread_info_t>(&info), &infoCount) == KERN_SUCCESS) {
+                    if (!(info.flags & TH_FLAGS_IDLE)) {
+                        totalCpu += (static_cast<double>(info.cpu_usage) / TH_USAGE_SCALE) * 100.0;
+                    }
+                }
+                mach_port_deallocate(mach_task_self(), threadList[i]);
+            }
+            vm_deallocate(mach_task_self(), reinterpret_cast<vm_address_t>(threadList), threadCount * sizeof(thread_t));
+            _stats.cpuUsagePct = totalCpu;
+        }
+
+        // 2. Physical RAM Footprint (MB)
+        task_vm_info_data_t vmInfo;
+        mach_msg_type_number_t vmCount = TASK_VM_INFO_COUNT;
+        if (task_info(mach_task_self(), TASK_VM_INFO, reinterpret_cast<task_info_t>(&vmInfo), &vmCount) == KERN_SUCCESS) {
+            _stats.ramUsageMB = static_cast<double>(vmInfo.phys_footprint) / (1024.0 * 1024.0);
+        }
+
+        // 3. Hardware GPU Utilization (%) via IOKit IOAccelerator
+        io_iterator_t iterator = 0;
+        CFMutableDictionaryRef matchDict = IOServiceMatching("IOAccelerator");
+        if (matchDict && IOServiceGetMatchingServices(kIOMainPortDefault, matchDict, &iterator) == KERN_SUCCESS) {
+            io_registry_entry_t entry = 0;
+            double maxGpuPct = 0.0;
+            while ((entry = IOIteratorNext(iterator)) != 0) {
+                CFMutableDictionaryRef props = nullptr;
+                if (IORegistryEntryCreateCFProperties(entry, &props, kCFAllocatorDefault, 0) == KERN_SUCCESS && props) {
+                    auto perfStats = static_cast<CFDictionaryRef>(CFDictionaryGetValue(props, CFSTR("PerformanceStatistics")));
+                    if (perfStats && CFGetTypeID(perfStats) == CFDictionaryGetTypeID()) {
+                        CFNumberRef utilNum = static_cast<CFNumberRef>(CFDictionaryGetValue(perfStats, CFSTR("Device Utilization %")));
+                        if (!utilNum) {
+                            utilNum = static_cast<CFNumberRef>(CFDictionaryGetValue(perfStats, CFSTR("GPU Activity(%)")));
+                        }
+                        if (utilNum && CFGetTypeID(utilNum) == CFNumberGetTypeID()) {
+                            double val = 0.0;
+                            CFNumberGetValue(utilNum, kCFNumberDoubleType, &val);
+                            maxGpuPct = std::max(maxGpuPct, val);
+                        }
+                    }
+                    CFRelease(props);
+                }
+                IOObjectRelease(entry);
+            }
+            IOObjectRelease(iterator);
+            _stats.gpuUsagePct = maxGpuPct;
+        }
+    }
+
     size_t StatsTracker4D::estimatePolygons(size_t v, size_t e) {
-        if (v == 16 && e == 32) return 24; // Tesseract has 24 square 2D faces
+        if (v == 16 && e == 32) return 24;
         return (e > v) ? (e - v) : 0;
     }
 
