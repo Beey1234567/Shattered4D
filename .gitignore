@@ -23,3 +23,7 @@ Ethumbs.db
 # Builded files
 
 build/
+
+# Testing files
+
+unix/run.sh
