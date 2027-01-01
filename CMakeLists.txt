@@ -34,10 +34,12 @@ file(GLOB METAL_SHADERS CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/shaders/*.metal"
 )
 
+set(APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/AppIcon.icns")
 add_executable(${PROJECT_NAME} MACOSX_BUNDLE
     ${SOURCES}
     ${HEADERS}
     ${METAL_SHADERS}
+    ${APP_ICON}
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
@@ -52,6 +54,10 @@ set_source_files_properties(${METAL_SHADERS} PROPERTIES
     MACOSX_PACKAGE_LOCATION "Resources/shaders"
 )
 
+set_source_files_properties(${APP_ICON} PROPERTIES
+   MACOSX_PACKAGE_LOCATION "Resources"
+)
+
 set_target_Properties(${PROJECT_NAME} PROPERTIES
     MACOSX_BUNDLE TRUE
     MACOSX_BUNDLE_BUNDLE_NAME "${PROJECT_NAME}"
@@ -60,6 +66,7 @@ set_target_Properties(${PROJECT_NAME} PROPERTIES
     MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
     MACOSX_BUNDLE_INFO_STRING "${PROJECT_DESCRIPTION}"
     MACOSX_BUNDLE_COPYRIGHT "Apache 2.0"
+    MACOSX_BUNDLE_ICON_FILE "AppIcon.icns"
     XCODE_ATTRIBUTE_COMBINE_HIDPI_IMAGES "YES"
 )
 
@@ -70,4 +77,5 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     "-framework MetalKit"
     "-framework AppKit"
     "-framework QuartzCore"
+    "-framework IOKit"
 )
