@@ -1,0 +1,50 @@
+name: Deletion
+description: Request a deletion for a polytope, feature, or more.
+title: "[Delete]: "
+labels: ["deletion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for requesting a deletion on Shattered4D, please fill in the required fields below so we can review it.
+  
+  - type: textarea
+    id: feature
+    attributes:
+      label: What feature do you want to remove?
+      description: Describe the feature you want to remove
+      placeholder: E.g., Hypersphere
+    validations:
+      required: true
+  
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why you want to remove the feature?
+      description: Describe why you want to remove this feature
+      placeholder: E.g., It is not a 4D shape
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: Mac Architecture (optional)
+      options:
+        - Intel (x86_64)
+        - ARM64
+        - Universal (built from source)
+  
+  - type: input
+    id: macos-version
+    attributes:
+      label: MacOS version (optional)
+      description: What macOS version was Shattered4D ran on?
+      placeholder: E.g., MacOS 13 ventura
+
+  - type: input
+    id: macos-gpu
+    attributes:
+      label: MacOS gpu
+      description: What GPU was rendering the 4D shapes (You can find this in apple > About This Mac)
+      placeholder: e.g., Dual AMD firepro D500
