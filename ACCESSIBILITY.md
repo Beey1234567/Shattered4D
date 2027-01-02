@@ -6,7 +6,7 @@
 
 ## Current Accessibility Features
 
-* **Full Keyboard Navigation:** All 4D planar rotations (`XY`, `XZ`, `YZ`, `XW`, `YW`, `ZW`), polytope switching (Tesseract / Hypersphere), and screen controls can be operated entirely via keyboard shortcuts without requiring mouse or trackpad precision.
+* **Full Keyboard Navigation:** All 4D planar rotations (`XY`, `XZ`, `YZ`, `XW`, `YW`, `ZW`), polytope switching (Tesseract / Hypersphere), and screen controls can be operated entirely via keyboard shortcuts without requiring mouse or trackpad precision (MANUAL ROTATION HAS BEEN SCRAPPED).
 * **Native macOS Windowing & Menu Bar:** Built using standard `AppKit` (`NSWindow` and `NSMenu`), ensuring full compatibility with **VoiceOver**, macOS keyboard focus navigation, and standard system shortcuts (`Cmd+Q`, `Cmd+M`, window resizing).
 * **High-Contrast Wireframe Rendering:** Renders crisp, high-contrast cyan/violet vector lines against a dark background (`#0D0D14`) to maximize edge legibility across Retina and standard displays.
 * **Adjustable Rotation & Motion Control:** Users can pause auto-rotation or manually step through 4D rotation angles to inspect projections comfortably without continuous motion.
@@ -15,7 +15,7 @@
 
 ## Photosensitivity & Motion Notice
 
-Rotating 4D polytopes (particularly high-density wireframes like the 4D Hypersphere along `XW` or `ZW` planes) can create rapid geometric intersections and visual motion. If you are sensitive to motion or rapid visual changes, we recommend pausing continuous auto-rotation and using manual step controls.
+Rotating 4D polytopes (particularly high-density wireframes like the 4D Hypersphere along `XW` or `ZW` planes) can create rapid geometric intersections and visual motion. If you are sensitive to motion or rapid visual changes, we recommend pausing continuous auto-rotation and using manual step controls. (MANUAL STEP CONTROLS ALSO REMOVED)
 
 ---
 
