@@ -96,9 +96,14 @@
         hypersphereBtn.target = self;
         hypersphereBtn.action = @selector(selectHypersphere:);
 
+        MonochromeSquareButton *pentachoronBtn = [[MonochromeSquareButton alloc] initWithTitle:@"Pentachoron"];
+        pentachoronBtn.target = self;
+        pentachoronBtn.action = @selector(selectPentachoron:);
+
         [column addArrangedSubview:header];
         [column addArrangedSubview:tesseractBtn];
         [column addArrangedSubview:hypersphereBtn];
+        [column addArrangedSubview:pentachoronBtn];
 
         [self addSubview:column];
 
@@ -109,7 +114,9 @@
             [tesseractBtn.widthAnchor constraintEqualToConstant:180.0],
             [tesseractBtn.heightAnchor constraintEqualToConstant:30.0],
             [hypersphereBtn.widthAnchor constraintEqualToConstant:180.0],
-            [hypersphereBtn.heightAnchor constraintEqualToConstant:30.0]
+            [hypersphereBtn.heightAnchor constraintEqualToConstant:30.0],
+            [pentachoronBtn.widthAnchor constraintEqualToConstant:180.0],
+            [pentachoronBtn.heightAnchor constraintEqualToConstant:30.0]
         ]];
     }
     return self;
@@ -129,6 +136,10 @@
 
 - (void)selectHypersphere:(id)sender {
     [self finishSelection:Shattered4D::PolytopeType::Hypersphere];
+}
+
+-(void)selectPentachoron:(id)sender {
+    [self finishSelection:Shattered4D::PolytopeType::Pentachoron];
 }
 
 @end

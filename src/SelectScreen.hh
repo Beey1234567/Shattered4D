@@ -7,7 +7,8 @@
 namespace Shattered4D {
     enum class PolytopeType {
         Tesseract,
-        Hypersphere
+        Hypersphere,
+        Pentachoron
     };
 
     using ShapeSelectedCallback = std::function<void(PolytopeType selectedShape)>;

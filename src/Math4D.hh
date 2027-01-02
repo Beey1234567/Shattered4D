@@ -75,6 +75,7 @@ namespace Shattered4D {
 
         static Polytope4D createTesseract();
         static Polytope4D createHypersphere(float radius = 1.3f, int segments = 16);
+        static Polytope4D createPentachoron(float scale = 1.4f);
     };
 
 } // namespace Shattered4D

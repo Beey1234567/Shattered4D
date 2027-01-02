@@ -47,6 +47,9 @@ namespace Shattered4D {
         if (Shattered4D::activePolytope() == Shattered4D::PolytopeType::Hypersphere) {
             _mesh = Shattered4D::Polytope4D::createHypersphere(1.3f, 16);
             _statsTracker.bindMesh(_mesh, _mesh.vertices.size());
+        } else if (Shattered4D::activePolytope() == Shattered4D::PolytopeType::Pentachoron) {
+            _mesh = Shattered4D::Polytope4D::createPentachoron(1.15f);
+            _statsTracker.bindMesh(_mesh, 10); // 10 triangular 2-faces
         } else {
             _mesh = Shattered4D::Polytope4D::createTesseract();
             _statsTracker.bindMesh(_mesh, 24); // 24 square 2-faces

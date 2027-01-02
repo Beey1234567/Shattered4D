@@ -80,4 +80,27 @@ namespace Shattered4D {
         return mesh;
     }
 
+        Polytope4D Polytope4D::createPentachoron(float scale) {
+            Polytope4D mesh;
+            mesh.vertices.reserve(5);
+            mesh.edges.reserve(10);
+    
+            const float invSqrt5 = 1.0f / std::sqrt(5.0f);
+    
+            // Exact regular 4-simplex (5-cell) coordinates centered at origin
+            mesh.vertices.push_back(simd_make_float4( 1.0f,  1.0f,  1.0f, -invSqrt5) * scale);
+            mesh.vertices.push_back(simd_make_float4( 1.0f, -1.0f, -1.0f, -invSqrt5) * scale);
+            mesh.vertices.push_back(simd_make_float4(-1.0f,  1.0f, -1.0f, -invSqrt5) * scale);
+            mesh.vertices.push_back(simd_make_float4(-1.0f, -1.0f,  1.0f, -invSqrt5) * scale);
+            mesh.vertices.push_back(simd_make_float4( 0.0f,  0.0f,  0.0f,  4.0f * invSqrt5) * scale);
+    
+            // Complete graph K5: every vertex connects to every other vertex (10 edges)
+            for (int i = 0; i < 5; ++i) {
+                for (int j = i + 1; j < 5; ++j) {
+                    mesh.edges.emplace_back(i, j);
+                }
+            }
+    
+            return mesh;
+        }
 } // namespace Shattered4D
